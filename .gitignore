@@ -1,0 +1,9 @@
+.venv/
+.cache/
+__pycache__/
+*.pyc
+config.json
+reports/
+wechatauto_logs/
+.env
+.env.*

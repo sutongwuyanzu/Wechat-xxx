@@ -1,0 +1,2 @@
+wechatauto-replica==1.2.8.1
+Pillow==13.0.0
