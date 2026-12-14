@@ -22,6 +22,22 @@ Copy-Item config.example.json config.json
 
 不指定日期时统计北京时间昨天。输出位于 `reports/日期/数据指纹/`，包含统计 JSON 和图片。程序仅读取本机已同步记录，无法保证手机或其他设备上的消息已经同步到电脑。
 
+## Codex Skill
+
+仓库包含 [微信群记录读取技能](skills/wechat-group-reader/SKILL.md)，可按群聊、日期和成员整理本机已同步的记录。使用时如未指定群名或时间范围，助手会先询问。技能依赖本仓库及已配置的微信本地读取环境，不是独立安装包。
+
+在仓库根目录执行以下 PowerShell 命令，创建指向仓库的技能入口：
+
+```powershell
+$skillRoot = Join-Path $env:USERPROFILE '.codex\skills'
+New-Item -ItemType Directory -Force -Path $skillRoot | Out-Null
+New-Item -ItemType Junction -Path (Join-Path $skillRoot 'wechat-group-reader') -Target (Join-Path (Get-Location).Path 'skills\wechat-group-reader')
+```
+
+如果入口已存在，请先检查后再处理。保留仓库目录，重新启动 Codex 后可使用 `$wechat-group-reader`。
+
+导出的 JSON 含聊天内容，应放在被忽略的 `reports/` 目录，切勿提交或上传。图片和附件内容默认不识别。
+
 ## AI 漫画
 
 可配置用户环境变量 `OPENAI_API_KEY`，之后在新的 PowerShell 中运行：
